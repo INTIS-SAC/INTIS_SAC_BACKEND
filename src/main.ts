@@ -15,6 +15,6 @@ async function bootstrap() {
   );
 
   await app.listen(3000);
-  console.log('🚀 INTIS SAC API en http://localhost:3000/api');
+  console.log(' INTIS CORP API en http://localhost:3000/api');
 }
 bootstrap();

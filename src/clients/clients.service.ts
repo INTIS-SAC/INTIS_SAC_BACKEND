@@ -8,32 +8,32 @@ import { CreateClientDto } from './dto/create-client.dto';
 export class ClientsService {
   constructor(
     @InjectRepository(Client)
-    private clientRepo: Repository<Client>,
+    private repo: Repository<Client>,
   ) {}
 
   findAll() {
-    return this.clientRepo.find({ where: { active: true }, order: { id: 'ASC' } });
+    return this.repo.find({ where: { active: true }, order: { id: 'ASC' } });
   }
 
   async findOne(id: number) {
-    const c = await this.clientRepo.findOne({ where: { id } });
+    const c = await this.repo.findOne({ where: { id } });
     if (!c) throw new NotFoundException(`Cliente ${id} no encontrado`);
     return c;
   }
 
   create(dto: CreateClientDto) {
-    return this.clientRepo.save(this.clientRepo.create(dto));
+    return this.repo.save(this.repo.create(dto));
   }
 
   async update(id: number, dto: Partial<CreateClientDto>) {
     const c = await this.findOne(id);
     Object.assign(c, dto);
-    return this.clientRepo.save(c);
+    return this.repo.save(c);
   }
 
   async remove(id: number) {
     const c = await this.findOne(id);
     c.active = false;
-    return this.clientRepo.save(c);
+    return this.repo.save(c);
   }
 }

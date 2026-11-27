@@ -1,9 +1,6 @@
 import {
-  Entity,
-  PrimaryGeneratedColumn,
-  Column,
-  CreateDateColumn,
-  BeforeInsert,
+  Entity, PrimaryGeneratedColumn, Column,
+  BeforeInsert, BeforeUpdate,
 } from 'typeorm';
 import * as bcrypt from 'bcryptjs';
 
@@ -12,23 +9,23 @@ export class User {
   @PrimaryGeneratedColumn()
   id: number;
 
-  @Column({ type: 'varchar', length: 120 })
+  @Column({ length: 120 })
   name: string;
 
-  @Column({ type: 'varchar', length: 120, unique: true })
+  @Column({ length: 120, unique: true })
   email: string;
 
-  @Column({ type: 'varchar', length: 255, select: false })
+  @Column({ length: 255, select: false })
   password: string;
 
-  @Column({ type: 'varchar', length: 120, nullable: true })
-  clientName: string;
+  @Column({ name: 'clientName', length: 120, nullable: true })
+  clientName?: string;
 
-  @Column({ type: 'varchar', length: 80, nullable: true })
-  area: string;
+  @Column({ length: 80, nullable: true })
+  area?: string;
 
-  @Column({ type: 'varchar', length: 80, nullable: true })
-  cargo: string;
+  @Column({ length: 80, nullable: true })
+  cargo?: string;
 
   @Column({
     type: 'enum',
@@ -38,16 +35,27 @@ export class User {
   role: string;
 
   @Column({ type: 'date' })
-  date: string;
+  date: Date;
 
-  @Column({ type: 'boolean', default: true })
+  @Column({ type: 'tinyint', default: 1 })
   active: boolean;
 
-  @CreateDateColumn({ type: 'timestamp' })
+  @Column({ name: 'createdAt', type: 'timestamp', default: () => 'CURRENT_TIMESTAMP' })
   createdAt: Date;
 
+  @Column({
+    name: 'updatedAt',
+    type: 'timestamp',
+    default: () => 'CURRENT_TIMESTAMP',
+    onUpdate: 'CURRENT_TIMESTAMP',
+  })
+  updatedAt: Date;
+
   @BeforeInsert()
+  @BeforeUpdate()
   async hashPassword() {
-    this.password = await bcrypt.hash(this.password, 10);
+    if (this.password && !this.password.startsWith('$2')) {
+      this.password = await bcrypt.hash(this.password, 10);
+    }
   }
 }

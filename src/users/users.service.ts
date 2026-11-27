@@ -13,7 +13,10 @@ export class UsersService {
   ) {}
 
   findAll() {
-    return this.userRepo.find({ where: { active: true }, order: { id: 'ASC' } });
+    return this.userRepo.find({
+      where: { active: true },
+      order: { id: 'ASC' },
+    });
   }
 
   async findOne(id: number) {
@@ -27,6 +30,7 @@ export class UsersService {
       .createQueryBuilder('user')
       .addSelect('user.password')
       .where('user.email = :email', { email })
+      .andWhere('user.active = :active', { active: true })
       .getOne();
   }
 
@@ -34,7 +38,7 @@ export class UsersService {
     const exists = await this.userRepo.findOne({ where: { email: dto.email } });
     if (exists) throw new ConflictException('El correo ya está registrado');
 
-    const user = this.userRepo.create(dto); // dispara @BeforeInsert (hash)
+    const user = this.userRepo.create(dto);
     const saved = await this.userRepo.save(user);
     const { password, ...result } = saved;
     return result;
@@ -43,15 +47,19 @@ export class UsersService {
   async update(id: number, dto: Partial<CreateUserDto>) {
     const user = await this.findOne(id);
     Object.assign(user, dto);
-    if (dto.password) {
+
+    if (dto.password && dto.password.trim().length > 0) {
       user.password = await bcrypt.hash(dto.password, 10);
     }
-    return this.userRepo.save(user);
+
+    const saved = await this.userRepo.save(user);
+    const { password, ...result } = saved;
+    return result;
   }
 
   async remove(id: number) {
     const user = await this.findOne(id);
-    user.active = false; // soft delete
+    user.active = false;
     return this.userRepo.save(user);
   }
 }

@@ -1,4 +1,4 @@
-import { Injectable, CanActivate, ExecutionContext, ForbiddenException } from '@nestjs/common';
+import { CanActivate, ExecutionContext, Injectable, ForbiddenException } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
 import { ROLES_KEY } from '../decorators/roles.decorator';
 
@@ -11,12 +11,18 @@ export class RolesGuard implements CanActivate {
       context.getHandler(),
       context.getClass(),
     ]);
-    if (!requiredRoles) return true;
+
+    if (!requiredRoles || requiredRoles.length === 0) return true;
 
     const { user } = context.switchToHttp().getRequest();
-    if (!requiredRoles.includes(user?.role)) {
-      throw new ForbiddenException('No tienes permiso para esta acción');
+    if (!user) throw new ForbiddenException('No autenticado');
+
+    if (!requiredRoles.includes(user.role)) {
+      throw new ForbiddenException(
+        `Acceso denegado. Se requiere rol: ${requiredRoles.join(' o ')}`,
+      );
     }
+
     return true;
   }
 }

@@ -14,31 +14,31 @@ export class UsersController {
   constructor(private usersService: UsersService) {}
 
   @Get()
-  @Roles('Administrador')
+  @Roles('admin')
   findAll() {
     return this.usersService.findAll();
   }
 
   @Get(':id')
-  @Roles('Administrador')
+  @Roles('admin')
   findOne(@Param('id', ParseIntPipe) id: number) {
     return this.usersService.findOne(id);
   }
 
   @Post()
-  @Roles('Administrador')
+  @Roles('admin')
   create(@Body() dto: CreateUserDto) {
     return this.usersService.create(dto);
   }
 
   @Patch(':id')
-  @Roles('Administrador')
+  @Roles('admin')
   update(@Param('id', ParseIntPipe) id: number, @Body() dto: Partial<CreateUserDto>) {
     return this.usersService.update(id, dto);
   }
 
   @Delete(':id')
-  @Roles('Administrador')
+  @Roles('admin')
   remove(@Param('id', ParseIntPipe) id: number) {
     return this.usersService.remove(id);
   }

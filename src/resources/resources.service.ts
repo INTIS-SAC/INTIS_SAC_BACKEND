@@ -14,24 +14,34 @@ export class ResourcesService {
   ) {}
 
   findAll() {
-    return this.resourceRepo.find({ relations: ['client'], order: { id: 'ASC' } });
+    return this.resourceRepo.find({
+      relations: ['client'],
+      order: { id: 'ASC' },
+    });
   }
 
   async findOne(id: number) {
-    const r = await this.resourceRepo.findOne({ where: { id }, relations: ['client'] });
+    const r = await this.resourceRepo.findOne({
+      where: { id },
+      relations: ['client'],
+    });
     if (!r) throw new NotFoundException(`Recurso ${id} no encontrado`);
     return r;
   }
 
   async create(dto: CreateResourceDto) {
+    // 1. Crear el recurso
     const resource = await this.resourceRepo.save(this.resourceRepo.create(dto));
-    // Auto-crear credencial vacía (como en el frontend)
+
+    // 2. Auto-crear la credencial vacía
+    // ⚠️ Ajusta 'pass' vs 'encryptedPass' según tu DTO
     await this.credentialsService.create({
       resId: resource.id,
       user: 'Por asignar',
       pass: 'N/A',
       expiryDays: 90,
     });
+
     return resource;
   }
 

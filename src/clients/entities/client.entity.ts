@@ -1,31 +1,30 @@
-import {
-  Entity,
-  PrimaryGeneratedColumn,
-  Column,
-  CreateDateColumn,
-  UpdateDateColumn,
-} from 'typeorm';
+import { Entity, PrimaryGeneratedColumn, Column } from 'typeorm';
 
 @Entity('clients')
 export class Client {
   @PrimaryGeneratedColumn()
   id: number;
 
-  @Column({ type: 'varchar', length: 120 })
+  @Column({ length: 120 })
   name: string;
 
-  @Column({ type: 'varchar', length: 80 })
+  @Column({ length: 80 })
   sector: string;
 
   @Column({ type: 'text', nullable: true })
-  areas: string;
+  areas?: string;
 
-  @Column({ type: 'boolean', default: true })
+  @Column({ type: 'tinyint', default: 1 })
   active: boolean;
 
-  @CreateDateColumn({ type: 'timestamp' })
+  @Column({ name: 'createdAt', type: 'timestamp', default: () => 'CURRENT_TIMESTAMP' })
   createdAt: Date;
 
-  @UpdateDateColumn({ type: 'timestamp' })
+  @Column({
+    name: 'updatedAt',
+    type: 'timestamp',
+    default: () => 'CURRENT_TIMESTAMP',
+    onUpdate: 'CURRENT_TIMESTAMP',
+  })
   updatedAt: Date;
 }
