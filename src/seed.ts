@@ -6,7 +6,7 @@ import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module';
 import { UsersService } from './users/users.service';
 import { ClientsService } from './clients/clients.service';
-import { ResourcesService } from './resources/resources.service'; // ⚠️ asegúrate que existe
+import { ResourcesService } from './resources/resources.service';
 
 async function seed() {
   const app = await NestFactory.createApplicationContext(AppModule);
@@ -21,24 +21,24 @@ async function seed() {
       sector: 'Tecnología',
       areas: 'TI, Soporte, RRHH, Administración',
     });
-    console.log('✅ Cliente 1:', c1.name);
+    console.log('Cliente 1:', c1.name);
 
     const c2 = await clients.create({
       name: 'Cliente A Corp',
       sector: 'Finanzas',
       areas: 'Operaciones, Sistemas, Caja',
     });
-    console.log('✅ Cliente 2:', c2.name);
+    console.log('Cliente 2:', c2.name);
 
     const c3 = await clients.create({
       name: 'Empresa B S.A.',
       sector: 'Retail',
       areas: 'Ventas, Logística, Almacén',
     });
-    console.log('✅ Cliente 3:', c3.name);
+    console.log('Cliente 3:', c3.name);
 
     // ---------- USUARIOS ----------
-    // ⚠️ password en TEXTO PLANO. El @BeforeInsert lo hashea.
+    // password en TEXTO PLANO. El @BeforeInsert lo hashea.
     const u1 = await users.create({
       name: 'Admin Sistema',
       email: 'admin@intis.com',
@@ -49,7 +49,7 @@ async function seed() {
       area: 'TI',
       cargo: 'Administrador TI',
     });
-    console.log('✅ Admin:', u1.email);
+    console.log('Admin:', u1.email);
 
     const u2 = await users.create({
       name: 'Ana Silva',
@@ -61,7 +61,7 @@ async function seed() {
       area: 'Soporte',
       cargo: 'Técnico L2',
     });
-    console.log('✅ Técnico:', u2.email);
+    console.log('Técnico:', u2.email);
 
     const u3 = await users.create({
       name: 'Luis Rivas',
@@ -73,7 +73,7 @@ async function seed() {
       area: 'Auditoría',
       cargo: 'Auditor Interno',
     });
-    console.log('✅ Auditor:', u3.email);
+    console.log('Auditor:', u3.email);
 
     const u4 = await users.create({
       name: 'María Torres',
@@ -85,7 +85,7 @@ async function seed() {
       area: 'Ventas',
       cargo: 'Analista',
     });
-    console.log('✅ Solicitante:', u4.email);
+    console.log('Solicitante:', u4.email);
 
     // ---------- RECURSOS ----------
     await resources.create({
@@ -124,11 +124,11 @@ async function seed() {
       type: 'Carpetas compartidas',
       crit: 'Media',
     });
-    console.log('✅ 6 recursos creados');
+    console.log('6 recursos creados');
 
-    console.log('\n🎉 Seed completado con éxito');
+    console.log('Seed completado con éxito');
   } catch (err: any) {
-    console.error('❌ Seed error:', err?.message ?? err);
+    console.error('Seed error:', err?.message ?? err);
     process.exitCode = 1;
   } finally {
     await app.close();

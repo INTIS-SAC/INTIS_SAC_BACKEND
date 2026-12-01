@@ -15,7 +15,7 @@ import { ClientsModule } from './clients/clients.module';
         type: 'mysql',
         host: config.get<string>('DB_HOST', 'localhost'),
         port: parseInt(config.get<string>('DB_PORT', '3306'), 10),
-        username: config.get<string>('DB_USERNAME', 'root'),   // ✅ ahora usa DB_USERNAME
+        username: config.get<string>('DB_USERNAME', 'root'),  
         password: config.get<string>('DB_PASSWORD', ''),
         database: config.get<string>('DB_NAME', 'intis_corp'),
         entities: [__dirname + '/**/*.entity{.ts,.js}'],

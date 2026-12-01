@@ -34,7 +34,7 @@ export class ResourcesService {
     const resource = await this.resourceRepo.save(this.resourceRepo.create(dto));
 
     // 2. Auto-crear la credencial vacía
-    // ⚠️ Ajusta 'pass' vs 'encryptedPass' según tu DTO
+    //Ajusta 'pass' vs 'encryptedPass' según tu DTO
     await this.credentialsService.create({
       resId: resource.id,
       user: 'Por asignar',
