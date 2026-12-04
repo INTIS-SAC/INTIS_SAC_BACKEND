@@ -3,7 +3,7 @@ import { JwtService } from '@nestjs/jwt';
 import * as bcrypt from 'bcryptjs';
 import { UsersService } from '../users/users.service';
 
-export type AppRole = 'admin' | 'tech' | 'auditor' | 'solicitante';
+export type AppRole = 'Administrador' | 'Técnico' | 'Auditor' | 'Solicitante';
 
 @Injectable()
 export class AuthService {
@@ -11,16 +11,6 @@ export class AuthService {
     private usersService: UsersService,
     private jwtService: JwtService,
   ) {}
-
-  private mapRole(dbRole: string): AppRole {
-    switch (dbRole) {
-      case 'Administrador': return 'admin';
-      case 'Técnico':       return 'tech';
-      case 'Auditor':       return 'auditor';
-      case 'Solicitante':   return 'solicitante';
-      default:              return 'solicitante';
-    }
-  }
 
   async login(email: string, password: string) {
     const user = await this.usersService.findByEmail(email);
@@ -31,7 +21,7 @@ export class AuthService {
     const isMatch = await bcrypt.compare(password, user.password);
     if (!isMatch) throw new UnauthorizedException('Credenciales inválidas');
 
-    const role = this.mapRole(user.role);
+    const role = user.role as AppRole;
     const payload = { sub: user.id, email: user.email, role };
 
     return {

@@ -13,12 +13,11 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
     });
   }
 
-// src/auth/jwt.strategy.ts
-async validate(payload: any) {
-  return {
-    userId: payload.sub,
-    email: payload.email,
-    role: payload.role,   //  'admin' | 'tech' | ...
-  };
-}
+  async validate(payload: any) {
+    return {
+      userId: payload.sub,
+      email: payload.email,
+      role: payload.role,
+    };
+  }
 }

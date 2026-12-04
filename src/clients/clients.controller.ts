@@ -14,24 +14,24 @@ export class ClientsController {
   constructor(private clientsService: ClientsService) {}
 
   @Get()
-  @Roles('admin', 'tech')
+  @Roles('Administrador', 'Técnico')
   findAll() { return this.clientsService.findAll(); }
 
   @Get(':id')
-  @Roles('admin', 'tech')
+  @Roles('Administrador', 'Técnico')
   findOne(@Param('id', ParseIntPipe) id: number) { return this.clientsService.findOne(id); }
 
   @Post()
-  @Roles('admin')
+  @Roles('Administrador')
   create(@Body() dto: CreateClientDto) { return this.clientsService.create(dto); }
 
   @Patch(':id')
-  @Roles('admin')
+  @Roles('Administrador')
   update(@Param('id', ParseIntPipe) id: number, @Body() dto: Partial<CreateClientDto>) {
     return this.clientsService.update(id, dto);
   }
 
   @Delete(':id')
-  @Roles('admin')
+  @Roles('Administrador')
   remove(@Param('id', ParseIntPipe) id: number) { return this.clientsService.remove(id); }
 }
