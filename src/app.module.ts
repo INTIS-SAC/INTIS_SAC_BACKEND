@@ -1,13 +1,34 @@
-import { Module } from '@nestjs/common';
+import {
+  Module,
+  MiddlewareConsumer,
+  NestModule,
+  RequestMethod,
+} from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
+import { ThrottlerModule, ThrottlerGuard } from '@nestjs/throttler';
+import { APP_GUARD } from '@nestjs/core';
+
 import { AuthModule } from './auth/auth.module';
 import { UsersModule } from './users/users.module';
 import { ClientsModule } from './clients/clients.module';
+import { AuditModule } from './audit/audit.module';
+import { WafModule } from './waf/waf.module';
+import { WafMiddleware } from './waf/waf.middleware';
+
+// NUEVAS IMPORTACIONES
+import { AppController } from './app.controller';
+import { AppService } from './app.service';
 
 @Module({
   imports: [
     ConfigModule.forRoot({ isGlobal: true }),
+
+    ThrottlerModule.forRoot([
+      { name: 'default', ttl: 60_000, limit: 60 },
+      { name: 'login', ttl: 60_000, limit: 5 },
+    ]),
+
     TypeOrmModule.forRootAsync({
       imports: [ConfigModule],
       inject: [ConfigService],
@@ -15,7 +36,7 @@ import { ClientsModule } from './clients/clients.module';
         type: 'mysql',
         host: config.get<string>('DB_HOST', 'localhost'),
         port: parseInt(config.get<string>('DB_PORT', '3306'), 10),
-        username: config.get<string>('DB_USERNAME', 'root'),  
+        username: config.get<string>('DB_USERNAME', 'root'),
         password: config.get<string>('DB_PASSWORD', ''),
         database: config.get<string>('DB_NAME', 'intis_corp'),
         entities: [__dirname + '/**/*.entity{.ts,.js}'],
@@ -24,9 +45,28 @@ import { ClientsModule } from './clients/clients.module';
         logging: false,
       }),
     }),
+
     AuthModule,
     UsersModule,
     ClientsModule,
+    AuditModule,
+    WafModule,
+  ],
+
+  // NUEVAS LÍNEAS
+  controllers: [AppController],
+  providers: [
+    AppService,
+    { provide: APP_GUARD, useClass: ThrottlerGuard },
   ],
 })
-export class AppModule {}
+export class AppModule implements NestModule {
+  configure(consumer: MiddlewareConsumer) {
+    consumer
+      .apply(WafMiddleware)
+      .exclude(
+        { path: '*', method: RequestMethod.OPTIONS },
+      )
+      .forRoutes('*');
+  }
+}

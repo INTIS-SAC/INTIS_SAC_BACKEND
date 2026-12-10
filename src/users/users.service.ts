@@ -1,4 +1,8 @@
-import { Injectable, ConflictException, NotFoundException } from '@nestjs/common';
+import {
+  Injectable,
+  ConflictException,
+  NotFoundException,
+} from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import * as bcrypt from 'bcryptjs';
@@ -25,17 +29,26 @@ export class UsersService {
     return user;
   }
 
+  /**
+   * Busca por email incluyendo password + campos de seguridad
+   * (necesario para el login con bloqueo por intentos)
+   */
   findByEmail(email: string) {
     return this.userRepo
       .createQueryBuilder('user')
       .addSelect('user.password')
+      .addSelect('user.failedAttempts')
+      .addSelect('user.lockedUntil')
+      .addSelect('user.lastLoginAt')
       .where('user.email = :email', { email })
       .andWhere('user.active = :active', { active: true })
       .getOne();
   }
 
   async create(dto: CreateUserDto) {
-    const exists = await this.userRepo.findOne({ where: { email: dto.email } });
+    const exists = await this.userRepo.findOne({
+      where: { email: dto.email },
+    });
     if (exists) throw new ConflictException('El correo ya está registrado');
 
     const user = this.userRepo.create(dto);
@@ -61,5 +74,27 @@ export class UsersService {
     const user = await this.findOne(id);
     user.active = false;
     return this.userRepo.save(user);
+  }
+
+  // ────────────────────────────────────────────────────
+  // SEGURIDAD EXTRA AL BCRYPT — bloqueo por intentos
+  // ────────────────────────────────────────────────────
+
+  /** Actualiza contador de intentos y bloqueo temporal */
+  async updateSecurity(
+    id: number,
+    failedAttempts: number,
+    lockedUntil: Date | null,
+  ): Promise<void> {
+    await this.userRepo.update(id, { failedAttempts, lockedUntil });
+  }
+
+  /** Reset de contadores en login exitoso + registra lastLoginAt */
+  async registerSuccessfulLogin(id: number): Promise<void> {
+    await this.userRepo.update(id, {
+      failedAttempts: 0,
+      lockedUntil: null,
+      lastLoginAt: new Date(),
+    });
   }
 }

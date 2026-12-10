@@ -1,0 +1,343 @@
+<html><head><meta charset="utf-8"/><title>Reporte E2E - INTIS Vault</title><style type="text/css">:root {
+  --text-primary: #111;
+  --text-secondary: #4f4f4f;
+  --success: #006633;
+  --success-bright: #80ffbf;
+  --danger: #cc071e;
+  --danger-bright: #fbdfe0;
+  --warning: #995c00;
+  --warning-bright: #ffeea8;
+  --panel: #eee;
+  --border: #949494;
+  --disabled: #6b6b6b;
+}
+
+html,
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  margin: 0;
+  padding: 0;
+  color: var(--text-primary);
+}
+body {
+  padding: 2rem 1rem;
+}
+.jesthtml-content {
+  margin: 0 auto;
+  max-width: 70rem;
+}
+header {
+  display: flex;
+  align-items: center;
+}
+#title {
+  margin: 0;
+  flex-grow: 1;
+}
+#logo {
+  height: 4rem;
+}
+#timestamp {
+  color: var(--text-secondary);
+  margin-top: 0.5rem;
+}
+
+#metadata-container {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+.additional-information-container {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  color: var(--text-secondary);
+}
+
+/** SUMMARY */
+#summary {
+  color: var(--text-primary);
+  display: flex;
+  font-family: monospace;
+  font-size: 1rem;
+}
+#summary > div {
+  margin-right: 0.5rem;
+  background: var(--panel);
+  padding: 1rem;
+  min-width: 15rem;
+}
+#summary > div:last-child {
+  margin-right: 0;
+}
+@media only screen and (max-width: 720px) {
+  #summary {
+    flex-direction: column;
+  }
+  #summary > div {
+    margin-right: 0;
+    margin-top: 1rem;
+  }
+  #summary > div:first-child {
+    margin-top: 0;
+  }
+}
+
+.summary-total {
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+}
+.summary-passed {
+  color: var(--success);
+  border-left: 0.4rem solid var(--success);
+  padding-left: 0.5rem;
+  margin-bottom: 0.15rem;
+}
+.summary-failed,
+.summary-obsolete-snapshots {
+  color: var(--danger);
+  border-left: 0.4rem solid var(--danger);
+  padding-left: 0.5rem;
+  margin-bottom: 0.15rem;
+}
+.summary-pending {
+  color: var(--warning);
+  border-left: 0.4rem solid var(--warning);
+  padding-left: 0.5rem;
+  margin-bottom: 0.15rem;
+}
+.summary-empty {
+  color: var(--disabled);
+  border-left: 0.4rem solid var(--disabled);
+  margin-bottom: 0.15rem;
+}
+
+.test-result {
+  padding: 1rem;
+  margin-bottom: 0.25rem;
+}
+.test-result:last-child {
+  border: 0;
+}
+.test-result.passed {
+  background-color: var(--success-bright);
+  color: var(--success);
+}
+.test-result.failed {
+  background-color: var(--danger-bright);
+  color: var(--danger);
+}
+.test-result.pending {
+  background-color: var(--warning-bright);
+  color: var(--warning);
+}
+
+.test-info {
+  display: flex;
+  justify-content: space-between;
+}
+.test-suitename {
+  width: 20%;
+  text-align: left;
+  font-weight: bold;
+  word-break: break-word;
+}
+.test-title {
+  width: 40%;
+  text-align: left;
+  font-style: italic;
+}
+.test-status {
+  width: 20%;
+  text-align: right;
+}
+.test-duration {
+  width: 10%;
+  text-align: right;
+  font-size: 0.85rem;
+}
+
+.failureMessages {
+  padding: 0 1rem;
+  margin-top: 1rem;
+  border-top: 1px dashed var(--danger);
+}
+.failureMessages.suiteFailure {
+  border-top: none;
+}
+.failureMsg {
+  white-space: pre-wrap;
+  white-space: -moz-pre-wrap;
+  white-space: -pre-wrap;
+  white-space: -o-pre-wrap;
+  word-wrap: break-word;
+}
+
+.suite-container {
+  margin-bottom: 1rem;
+}
+.suite-info {
+  padding: 1rem;
+  background-color: var(--panel);
+  color: var(--text-secondary);
+  border: 0.15rem solid;
+  border-color: var(--panel);
+  display: flex;
+  align-items: center;
+  margin-bottom: 0.25rem;
+}
+.suite-info:hover {
+  border-color: var(--border);
+  cursor: pointer;
+}
+.suite-info .suite-path {
+  word-break: break-all;
+  flex-grow: 1;
+  font-family: monospace;
+  font-size: 1rem;
+}
+.suite-info .suite-time {
+  margin-left: 1rem;
+  padding: 0.2rem 0.3rem;
+  font-size: 0.85rem;
+}
+.suite-info .suite-time.warn {
+  background-color: var(--danger);
+  color: #fff;
+}
+.suite-info:before {
+  content: "\2303";
+  display: inline-block;
+  margin-right: 1rem;
+  transform: rotate(180deg) translateY(0.15rem);
+}
+.suite-container[open] .suite-info:before {
+  transform: rotate(0deg) translateY(0.15rem);
+}
+
+/* CONSOLE LOGS */
+.suite-consolelog {
+  margin-bottom: 0.25rem;
+  padding: 1rem;
+  background-color: var(--panel);
+}
+.suite-consolelog-header {
+  font-weight: bold;
+}
+.suite-consolelog-item {
+  padding: 0.5rem;
+}
+.suite-consolelog-item pre {
+  margin: 0.5rem 0;
+  white-space: pre-wrap;
+  white-space: -moz-pre-wrap;
+  white-space: -pre-wrap;
+  white-space: -o-pre-wrap;
+  word-wrap: break-word;
+}
+.suite-consolelog-item-origin {
+  color: var(--text-secondary);
+  font-weight: bold;
+}
+.suite-consolelog-item-message {
+  color: var(--text-primary);
+  font-size: 1rem;
+  padding: 0 0.5rem;
+}
+
+/* OBSOLETE SNAPSHOTS */
+.suite-obsolete-snapshots {
+  margin-bottom: 0.25rem;
+  padding: 1rem;
+  background-color: var(--danger-bright);
+  color: var(--danger);
+}
+.suite-obsolete-snapshots-header {
+  font-weight: bold;
+}
+.suite-obsolete-snapshots-item {
+  padding: 0.5rem;
+}
+.suite-obsolete-snapshots-item pre {
+  margin: 0.5rem 0;
+  white-space: pre-wrap;
+  white-space: -moz-pre-wrap;
+  white-space: -pre-wrap;
+  white-space: -o-pre-wrap;
+  word-wrap: break-word;
+}
+.suite-obsolete-snapshots-item-message {
+  color: var(--text-primary);
+  font-size: 1rem;
+  padding: 0 0.5rem;
+}
+</style></head><body><main class="jesthtml-content"><header><h1 id="title">Reporte E2E - INTIS Vault</h1></header><section id="metadata-container"><div id="timestamp">Started: 2026-12-06 20:16:34</div><div id="summary"><div id="suite-summary"><div class="summary-total">Suites (2)</div><div class="summary-passed  summary-empty">0 passed</div><div class="summary-failed ">2 failed</div><div class="summary-pending  summary-empty">0 pending</div></div><div id="test-summary"><div class="summary-total">Tests (9)</div><div class="summary-passed ">7 passed</div><div class="summary-failed ">2 failed</div><div class="summary-pending  summary-empty">0 pending</div></div></div></section><details id="suite-1" class="suite-container" open=""><summary class="suite-info"><div class="suite-path">C:\Users\AdrianB\Documents\DOCUMENTOS\VISUAL CODE\JS\INTIS-CORP-BACKEND\e2e\tests\auth.spec.ts</div><div class="suite-time warn">43.824s</div></summary><div class="suite-tests"><div class="test-result failed"><div class="test-info"><div class="test-suitename">E2E - Autenticacion INTIS Vault</div><div class="test-title">5. Login exitoso como Auditor va a /resources</div><div class="test-status">failed</div><div class="test-duration">21.399s</div></div><div class="failureMessages"> <pre class="failureMsg">TimeoutError: Wait timed out after 20104ms
+    at C:\Users\AdrianB\Documents\DOCUMENTOS\VISUAL CODE\JS\INTIS-CORP-BACKEND\node_modules\selenium-webdriver\lib\webdriver.js:939:22
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)</pre></div></div></div><div class="suite-consolelog"><div class="suite-consolelog-header">Console Log</div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at takeScreenshot (C:\Users\AdrianB\Documents\DOCUMENTOS\VISUAL CODE\JS\INTIS-CORP-BACKEND\e2e\driver.ts:48:11)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at LoginPage.screenshot (C:\Users\AdrianB\Documents\DOCUMENTOS\VISUAL CODE\JS\INTIS-CORP-BACKEND\e2e\pages\LoginPage.ts:76:5)
+    at Object.&lt;anonymous&gt; (C:\Users\AdrianB\Documents\DOCUMENTOS\VISUAL CODE\JS\INTIS-CORP-BACKEND\e2e\tests\auth.spec.ts:30:5)</pre><pre class="suite-consolelog-item-message">Screenshot guardado: C:\Users\AdrianB\Documents\DOCUMENTOS\VISUAL CODE\JS\INTIS-CORP-BACKEND\e2e\screenshots\01-login-carga-1796606202846.png</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.&lt;anonymous&gt; (C:\Users\AdrianB\Documents\DOCUMENTOS\VISUAL CODE\JS\INTIS-CORP-BACKEND\e2e\tests\auth.spec.ts:31:13)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)</pre><pre class="suite-consolelog-item-message">OK - Login cargado: http://localhost:4200/login</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at takeScreenshot (C:\Users\AdrianB\Documents\DOCUMENTOS\VISUAL CODE\JS\INTIS-CORP-BACKEND\e2e\driver.ts:48:11)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at LoginPage.screenshot (C:\Users\AdrianB\Documents\DOCUMENTOS\VISUAL CODE\JS\INTIS-CORP-BACKEND\e2e\pages\LoginPage.ts:76:5)
+    at Object.&lt;anonymous&gt; (C:\Users\AdrianB\Documents\DOCUMENTOS\VISUAL CODE\JS\INTIS-CORP-BACKEND\e2e\tests\auth.spec.ts:39:5)</pre><pre class="suite-consolelog-item-message">Screenshot guardado: C:\Users\AdrianB\Documents\DOCUMENTOS\VISUAL CODE\JS\INTIS-CORP-BACKEND\e2e\screenshots\02-login-fallido-1796606205068.png</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.&lt;anonymous&gt; (C:\Users\AdrianB\Documents\DOCUMENTOS\VISUAL CODE\JS\INTIS-CORP-BACKEND\e2e\tests\auth.spec.ts:40:13)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)</pre><pre class="suite-consolelog-item-message">OK - Error mostrado: Credenciales inválidas. Verifique su correo y contraseña.</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at takeScreenshot (C:\Users\AdrianB\Documents\DOCUMENTOS\VISUAL CODE\JS\INTIS-CORP-BACKEND\e2e\driver.ts:48:11)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at LoginPage.screenshot (C:\Users\AdrianB\Documents\DOCUMENTOS\VISUAL CODE\JS\INTIS-CORP-BACKEND\e2e\pages\LoginPage.ts:76:5)
+    at Object.&lt;anonymous&gt; (C:\Users\AdrianB\Documents\DOCUMENTOS\VISUAL CODE\JS\INTIS-CORP-BACKEND\e2e\tests\auth.spec.ts:49:5)</pre><pre class="suite-consolelog-item-message">Screenshot guardado: C:\Users\AdrianB\Documents\DOCUMENTOS\VISUAL CODE\JS\INTIS-CORP-BACKEND\e2e\screenshots\03-login-admin-1796606207073.png</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.&lt;anonymous&gt; (C:\Users\AdrianB\Documents\DOCUMENTOS\VISUAL CODE\JS\INTIS-CORP-BACKEND\e2e\tests\auth.spec.ts:50:13)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)</pre><pre class="suite-consolelog-item-message">OK - Admin redirigido a: http://localhost:4200/users</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at takeScreenshot (C:\Users\AdrianB\Documents\DOCUMENTOS\VISUAL CODE\JS\INTIS-CORP-BACKEND\e2e\driver.ts:48:11)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at LoginPage.screenshot (C:\Users\AdrianB\Documents\DOCUMENTOS\VISUAL CODE\JS\INTIS-CORP-BACKEND\e2e\pages\LoginPage.ts:76:5)
+    at Object.&lt;anonymous&gt; (C:\Users\AdrianB\Documents\DOCUMENTOS\VISUAL CODE\JS\INTIS-CORP-BACKEND\e2e\tests\auth.spec.ts:59:5)</pre><pre class="suite-consolelog-item-message">Screenshot guardado: C:\Users\AdrianB\Documents\DOCUMENTOS\VISUAL CODE\JS\INTIS-CORP-BACKEND\e2e\screenshots\04-login-tecnico-1796606208928.png</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.&lt;anonymous&gt; (C:\Users\AdrianB\Documents\DOCUMENTOS\VISUAL CODE\JS\INTIS-CORP-BACKEND\e2e\tests\auth.spec.ts:60:13)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)</pre><pre class="suite-consolelog-item-message">OK - Tecnico redirigido a: http://localhost:4200/resources</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at takeScreenshot (C:\Users\AdrianB\Documents\DOCUMENTOS\VISUAL CODE\JS\INTIS-CORP-BACKEND\e2e\driver.ts:48:11)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at LoginPage.screenshot (C:\Users\AdrianB\Documents\DOCUMENTOS\VISUAL CODE\JS\INTIS-CORP-BACKEND\e2e\pages\LoginPage.ts:76:5)
+    at Object.&lt;anonymous&gt; (C:\Users\AdrianB\Documents\DOCUMENTOS\VISUAL CODE\JS\INTIS-CORP-BACKEND\e2e\tests\auth.spec.ts:81:5)</pre><pre class="suite-consolelog-item-message">Screenshot guardado: C:\Users\AdrianB\Documents\DOCUMENTOS\VISUAL CODE\JS\INTIS-CORP-BACKEND\e2e\screenshots\06-email-invalido-1796606233312.png</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.&lt;anonymous&gt; (C:\Users\AdrianB\Documents\DOCUMENTOS\VISUAL CODE\JS\INTIS-CORP-BACKEND\e2e\tests\auth.spec.ts:82:13)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)</pre><pre class="suite-consolelog-item-message">OK - Email invalido bloqueado por el frontend</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at takeScreenshot (C:\Users\AdrianB\Documents\DOCUMENTOS\VISUAL CODE\JS\INTIS-CORP-BACKEND\e2e\driver.ts:48:11)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at LoginPage.screenshot (C:\Users\AdrianB\Documents\DOCUMENTOS\VISUAL CODE\JS\INTIS-CORP-BACKEND\e2e\pages\LoginPage.ts:76:5)
+    at Object.&lt;anonymous&gt; (C:\Users\AdrianB\Documents\DOCUMENTOS\VISUAL CODE\JS\INTIS-CORP-BACKEND\e2e\tests\auth.spec.ts:93:5)</pre><pre class="suite-consolelog-item-message">Screenshot guardado: C:\Users\AdrianB\Documents\DOCUMENTOS\VISUAL CODE\JS\INTIS-CORP-BACKEND\e2e\screenshots\07-pass-corta-1796606236360.png</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.&lt;anonymous&gt; (C:\Users\AdrianB\Documents\DOCUMENTOS\VISUAL CODE\JS\INTIS-CORP-BACKEND\e2e\tests\auth.spec.ts:94:13)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)</pre><pre class="suite-consolelog-item-message">OK - Contrasena corta bloqueada por el frontend</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at takeScreenshot (C:\Users\AdrianB\Documents\DOCUMENTOS\VISUAL CODE\JS\INTIS-CORP-BACKEND\e2e\driver.ts:48:11)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at LoginPage.screenshot (C:\Users\AdrianB\Documents\DOCUMENTOS\VISUAL CODE\JS\INTIS-CORP-BACKEND\e2e\pages\LoginPage.ts:76:5)
+    at Object.&lt;anonymous&gt; (C:\Users\AdrianB\Documents\DOCUMENTOS\VISUAL CODE\JS\INTIS-CORP-BACKEND\e2e\tests\auth.spec.ts:104:5)</pre><pre class="suite-consolelog-item-message">Screenshot guardado: C:\Users\AdrianB\Documents\DOCUMENTOS\VISUAL CODE\JS\INTIS-CORP-BACKEND\e2e\screenshots\08-performance-1796606238305.png</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.&lt;anonymous&gt; (C:\Users\AdrianB\Documents\DOCUMENTOS\VISUAL CODE\JS\INTIS-CORP-BACKEND\e2e\tests\auth.spec.ts:105:13)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)</pre><pre class="suite-consolelog-item-message">OK - Login en 607ms (&lt;5000ms)</pre></div></div></details><details id="suite-2" class="suite-container" open=""><summary class="suite-info"><div class="suite-path">C:\Users\AdrianB\Documents\DOCUMENTOS\VISUAL CODE\JS\INTIS-CORP-BACKEND\e2e\tests\bloqueo.spec.ts</div><div class="suite-time warn">21.217s</div></summary><div class="suite-tests"><div class="test-result failed"><div class="test-info"><div class="test-suitename">E2E - Bloqueo por intentos fallidos</div><div class="test-title">5 intentos fallidos bloquean la cuenta</div><div class="test-status">failed</div><div class="test-duration">19.751s</div></div><div class="failureMessages"> <pre class="failureMsg">TimeoutError: Waiting for element to be located By(css selector, .error, .error-toast, .bg-red-100, .bg-red-500, .text-red-600, .text-red-500, [class*="error" i])
+Wait timed out after 10293ms
+    at C:\Users\AdrianB\Documents\DOCUMENTOS\VISUAL CODE\JS\INTIS-CORP-BACKEND\node_modules\selenium-webdriver\lib\webdriver.js:939:22
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)</pre></div></div></div><div class="suite-consolelog"><div class="suite-consolelog-header">Console Log</div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.&lt;anonymous&gt; (C:\Users\AdrianB\Documents\DOCUMENTOS\VISUAL CODE\JS\INTIS-CORP-BACKEND\e2e\tests\bloqueo.spec.ts:23:15)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)</pre><pre class="suite-consolelog-item-message">   Intento 1/5 -&gt; Credenciales inválidas. Verifique su correo y contraseña.</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.&lt;anonymous&gt; (C:\Users\AdrianB\Documents\DOCUMENTOS\VISUAL CODE\JS\INTIS-CORP-BACKEND\e2e\tests\bloqueo.spec.ts:23:15)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)</pre><pre class="suite-consolelog-item-message">   Intento 2/5 -&gt; Credenciales inválidas. Verifique su correo y contraseña.</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.&lt;anonymous&gt; (C:\Users\AdrianB\Documents\DOCUMENTOS\VISUAL CODE\JS\INTIS-CORP-BACKEND\e2e\tests\bloqueo.spec.ts:23:15)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)</pre><pre class="suite-consolelog-item-message">   Intento 3/5 -&gt; Credenciales inválidas. Verifique su correo y contraseña.</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.&lt;anonymous&gt; (C:\Users\AdrianB\Documents\DOCUMENTOS\VISUAL CODE\JS\INTIS-CORP-BACKEND\e2e\tests\bloqueo.spec.ts:23:15)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)</pre><pre class="suite-consolelog-item-message">   Intento 4/5 -&gt; Credenciales inválidas. Verifique su correo y contraseña.</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.&lt;anonymous&gt; (C:\Users\AdrianB\Documents\DOCUMENTOS\VISUAL CODE\JS\INTIS-CORP-BACKEND\e2e\tests\bloqueo.spec.ts:23:15)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)</pre><pre class="suite-consolelog-item-message">   Intento 5/5 -&gt; Credenciales inválidas. Verifique su correo y contraseña.</pre></div></div></details><details id="suite-3" class="suite-container" open=""><summary class="suite-info"><div class="suite-path">C:\Users\AdrianB\Documents\DOCUMENTOS\VISUAL CODE\JS\INTIS-CORP-BACKEND\e2e\tests\auth.spec.ts</div><div class="suite-time warn">43.824s</div></summary><div class="suite-tests"><div class="test-result passed"><div class="test-info"><div class="test-suitename">E2E - Autenticacion INTIS Vault</div><div class="test-title">1. La pagina de login carga correctamente</div><div class="test-status">passed</div><div class="test-duration">3.155s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">E2E - Autenticacion INTIS Vault</div><div class="test-title">2. Login falla con contrasena incorrecta</div><div class="test-status">passed</div><div class="test-duration">2.103s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">E2E - Autenticacion INTIS Vault</div><div class="test-title">3. Login exitoso como Administrador va a /users</div><div class="test-status">passed</div><div class="test-duration">1.947s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">E2E - Autenticacion INTIS Vault</div><div class="test-title">4. Login exitoso como Tecnico va a /resources</div><div class="test-status">passed</div><div class="test-duration">1.848s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">E2E - Autenticacion INTIS Vault</div><div class="test-title">6. Email invalido no envia el formulario</div><div class="test-status">passed</div><div class="test-duration">3.06s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">E2E - Autenticacion INTIS Vault</div><div class="test-title">7. Contrasena corta no envia el formulario</div><div class="test-status">passed</div><div class="test-duration">3.033s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">E2E - Autenticacion INTIS Vault</div><div class="test-title">8. Login responde en menos de 5 segundos</div><div class="test-status">passed</div><div class="test-duration">1.841s</div></div></div></div><div class="suite-consolelog"><div class="suite-consolelog-header">Console Log</div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at takeScreenshot (C:\Users\AdrianB\Documents\DOCUMENTOS\VISUAL CODE\JS\INTIS-CORP-BACKEND\e2e\driver.ts:48:11)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at LoginPage.screenshot (C:\Users\AdrianB\Documents\DOCUMENTOS\VISUAL CODE\JS\INTIS-CORP-BACKEND\e2e\pages\LoginPage.ts:76:5)
+    at Object.&lt;anonymous&gt; (C:\Users\AdrianB\Documents\DOCUMENTOS\VISUAL CODE\JS\INTIS-CORP-BACKEND\e2e\tests\auth.spec.ts:30:5)</pre><pre class="suite-consolelog-item-message">Screenshot guardado: C:\Users\AdrianB\Documents\DOCUMENTOS\VISUAL CODE\JS\INTIS-CORP-BACKEND\e2e\screenshots\01-login-carga-1796606202846.png</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.&lt;anonymous&gt; (C:\Users\AdrianB\Documents\DOCUMENTOS\VISUAL CODE\JS\INTIS-CORP-BACKEND\e2e\tests\auth.spec.ts:31:13)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)</pre><pre class="suite-consolelog-item-message">OK - Login cargado: http://localhost:4200/login</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at takeScreenshot (C:\Users\AdrianB\Documents\DOCUMENTOS\VISUAL CODE\JS\INTIS-CORP-BACKEND\e2e\driver.ts:48:11)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at LoginPage.screenshot (C:\Users\AdrianB\Documents\DOCUMENTOS\VISUAL CODE\JS\INTIS-CORP-BACKEND\e2e\pages\LoginPage.ts:76:5)
+    at Object.&lt;anonymous&gt; (C:\Users\AdrianB\Documents\DOCUMENTOS\VISUAL CODE\JS\INTIS-CORP-BACKEND\e2e\tests\auth.spec.ts:39:5)</pre><pre class="suite-consolelog-item-message">Screenshot guardado: C:\Users\AdrianB\Documents\DOCUMENTOS\VISUAL CODE\JS\INTIS-CORP-BACKEND\e2e\screenshots\02-login-fallido-1796606205068.png</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.&lt;anonymous&gt; (C:\Users\AdrianB\Documents\DOCUMENTOS\VISUAL CODE\JS\INTIS-CORP-BACKEND\e2e\tests\auth.spec.ts:40:13)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)</pre><pre class="suite-consolelog-item-message">OK - Error mostrado: Credenciales inválidas. Verifique su correo y contraseña.</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at takeScreenshot (C:\Users\AdrianB\Documents\DOCUMENTOS\VISUAL CODE\JS\INTIS-CORP-BACKEND\e2e\driver.ts:48:11)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at LoginPage.screenshot (C:\Users\AdrianB\Documents\DOCUMENTOS\VISUAL CODE\JS\INTIS-CORP-BACKEND\e2e\pages\LoginPage.ts:76:5)
+    at Object.&lt;anonymous&gt; (C:\Users\AdrianB\Documents\DOCUMENTOS\VISUAL CODE\JS\INTIS-CORP-BACKEND\e2e\tests\auth.spec.ts:49:5)</pre><pre class="suite-consolelog-item-message">Screenshot guardado: C:\Users\AdrianB\Documents\DOCUMENTOS\VISUAL CODE\JS\INTIS-CORP-BACKEND\e2e\screenshots\03-login-admin-1796606207073.png</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.&lt;anonymous&gt; (C:\Users\AdrianB\Documents\DOCUMENTOS\VISUAL CODE\JS\INTIS-CORP-BACKEND\e2e\tests\auth.spec.ts:50:13)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)</pre><pre class="suite-consolelog-item-message">OK - Admin redirigido a: http://localhost:4200/users</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at takeScreenshot (C:\Users\AdrianB\Documents\DOCUMENTOS\VISUAL CODE\JS\INTIS-CORP-BACKEND\e2e\driver.ts:48:11)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at LoginPage.screenshot (C:\Users\AdrianB\Documents\DOCUMENTOS\VISUAL CODE\JS\INTIS-CORP-BACKEND\e2e\pages\LoginPage.ts:76:5)
+    at Object.&lt;anonymous&gt; (C:\Users\AdrianB\Documents\DOCUMENTOS\VISUAL CODE\JS\INTIS-CORP-BACKEND\e2e\tests\auth.spec.ts:59:5)</pre><pre class="suite-consolelog-item-message">Screenshot guardado: C:\Users\AdrianB\Documents\DOCUMENTOS\VISUAL CODE\JS\INTIS-CORP-BACKEND\e2e\screenshots\04-login-tecnico-1796606208928.png</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.&lt;anonymous&gt; (C:\Users\AdrianB\Documents\DOCUMENTOS\VISUAL CODE\JS\INTIS-CORP-BACKEND\e2e\tests\auth.spec.ts:60:13)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)</pre><pre class="suite-consolelog-item-message">OK - Tecnico redirigido a: http://localhost:4200/resources</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at takeScreenshot (C:\Users\AdrianB\Documents\DOCUMENTOS\VISUAL CODE\JS\INTIS-CORP-BACKEND\e2e\driver.ts:48:11)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at LoginPage.screenshot (C:\Users\AdrianB\Documents\DOCUMENTOS\VISUAL CODE\JS\INTIS-CORP-BACKEND\e2e\pages\LoginPage.ts:76:5)
+    at Object.&lt;anonymous&gt; (C:\Users\AdrianB\Documents\DOCUMENTOS\VISUAL CODE\JS\INTIS-CORP-BACKEND\e2e\tests\auth.spec.ts:81:5)</pre><pre class="suite-consolelog-item-message">Screenshot guardado: C:\Users\AdrianB\Documents\DOCUMENTOS\VISUAL CODE\JS\INTIS-CORP-BACKEND\e2e\screenshots\06-email-invalido-1796606233312.png</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.&lt;anonymous&gt; (C:\Users\AdrianB\Documents\DOCUMENTOS\VISUAL CODE\JS\INTIS-CORP-BACKEND\e2e\tests\auth.spec.ts:82:13)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)</pre><pre class="suite-consolelog-item-message">OK - Email invalido bloqueado por el frontend</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at takeScreenshot (C:\Users\AdrianB\Documents\DOCUMENTOS\VISUAL CODE\JS\INTIS-CORP-BACKEND\e2e\driver.ts:48:11)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at LoginPage.screenshot (C:\Users\AdrianB\Documents\DOCUMENTOS\VISUAL CODE\JS\INTIS-CORP-BACKEND\e2e\pages\LoginPage.ts:76:5)
+    at Object.&lt;anonymous&gt; (C:\Users\AdrianB\Documents\DOCUMENTOS\VISUAL CODE\JS\INTIS-CORP-BACKEND\e2e\tests\auth.spec.ts:93:5)</pre><pre class="suite-consolelog-item-message">Screenshot guardado: C:\Users\AdrianB\Documents\DOCUMENTOS\VISUAL CODE\JS\INTIS-CORP-BACKEND\e2e\screenshots\07-pass-corta-1796606236360.png</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.&lt;anonymous&gt; (C:\Users\AdrianB\Documents\DOCUMENTOS\VISUAL CODE\JS\INTIS-CORP-BACKEND\e2e\tests\auth.spec.ts:94:13)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)</pre><pre class="suite-consolelog-item-message">OK - Contrasena corta bloqueada por el frontend</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at takeScreenshot (C:\Users\AdrianB\Documents\DOCUMENTOS\VISUAL CODE\JS\INTIS-CORP-BACKEND\e2e\driver.ts:48:11)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at LoginPage.screenshot (C:\Users\AdrianB\Documents\DOCUMENTOS\VISUAL CODE\JS\INTIS-CORP-BACKEND\e2e\pages\LoginPage.ts:76:5)
+    at Object.&lt;anonymous&gt; (C:\Users\AdrianB\Documents\DOCUMENTOS\VISUAL CODE\JS\INTIS-CORP-BACKEND\e2e\tests\auth.spec.ts:104:5)</pre><pre class="suite-consolelog-item-message">Screenshot guardado: C:\Users\AdrianB\Documents\DOCUMENTOS\VISUAL CODE\JS\INTIS-CORP-BACKEND\e2e\screenshots\08-performance-1796606238305.png</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.&lt;anonymous&gt; (C:\Users\AdrianB\Documents\DOCUMENTOS\VISUAL CODE\JS\INTIS-CORP-BACKEND\e2e\tests\auth.spec.ts:105:13)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)</pre><pre class="suite-consolelog-item-message">OK - Login en 607ms (&lt;5000ms)</pre></div></div></details></main></body></html>

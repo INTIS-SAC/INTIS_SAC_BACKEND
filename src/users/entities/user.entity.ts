@@ -1,6 +1,9 @@
 import {
-  Entity, PrimaryGeneratedColumn, Column,
-  BeforeInsert, BeforeUpdate,
+  Entity,
+  PrimaryGeneratedColumn,
+  Column,
+  BeforeInsert,
+  BeforeUpdate,
 } from 'typeorm';
 import * as bcrypt from 'bcryptjs';
 
@@ -40,7 +43,21 @@ export class User {
   @Column({ type: 'tinyint', default: 1 })
   active: boolean;
 
-  @Column({ name: 'createdAt', type: 'timestamp', default: () => 'CURRENT_TIMESTAMP' })
+  // ─── SEGURIDAD ADICIONAL (medida extra al bcrypt) ───
+  @Column({ name: 'failedAttempts', type: 'int', default: 0 })
+  failedAttempts: number;
+
+  @Column({ name: 'lockedUntil', type: 'timestamp', nullable: true })
+  lockedUntil: Date | null;
+
+  @Column({ name: 'lastLoginAt', type: 'timestamp', nullable: true })
+  lastLoginAt: Date | null;
+
+  @Column({
+    name: 'createdAt',
+    type: 'timestamp',
+    default: () => 'CURRENT_TIMESTAMP',
+  })
   createdAt: Date;
 
   @Column({
