@@ -9,23 +9,33 @@ async function bootstrap() {
   // ─── Helmet: cabeceras HTTP de seguridad (OWASP A05) ───
   app.use(
     helmet({
-      contentSecurityPolicy: false, // desactivar CSP si Angular corre aparte
+      contentSecurityPolicy: false, // Desactivado para que Angular cargue sin problemas
       crossOriginEmbedderPolicy: false,
     }),
   );
 
   app.setGlobalPrefix('api');
 
+  // ─── CORS: Permitir tu frontend en Cloudflare y desarrollo local ───
   app.enableCors({
-    origin: 'http://localhost:4200',
+    origin: [
+      'http://localhost:4200', // Desarrollo local
+      'https://intis-corp-frontend.keanob-2005.workers.dev', // Tu frontend en producción
+    ],
     credentials: true,
+    methods: 'GET,HEAD,PUT,PATCH,POST,DELETE,OPTIONS',
+    allowedHeaders: 'Content-Type,Authorization',
   });
 
   app.useGlobalPipes(
     new ValidationPipe({ whitelist: true, transform: true }),
   );
 
-  await app.listen(3000);
-  console.log(' INTIS CORP API en http://localhost:3000/api');
+  // ─── CRÍTICO PARA RENDER: Usar el puerto dinámico y escuchar en 0.0.0.0 ───
+  const port = process.env.PORT || 3000;
+  await app.listen(port, '0.0.0.0');
+  
+  console.log(`🚀 INTIS CORP API corriendo en el puerto ${port}`);
 }
+
 bootstrap();
