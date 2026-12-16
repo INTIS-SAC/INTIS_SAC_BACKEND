@@ -1,6 +1,13 @@
 import {
-  Controller, Get, Post, Body, Param, Patch, Delete,
-  UseGuards, ParseIntPipe,
+  Controller,
+  Get,
+  Post,
+  Body,
+  Param,
+  Patch,
+  Delete,
+  UseGuards,
+  ParseIntPipe,
 } from '@nestjs/common';
 import { AuthGuard } from '@nestjs/passport';
 import { UsersService } from './users.service';
@@ -33,7 +40,10 @@ export class UsersController {
 
   @Patch(':id')
   @Roles('Administrador')
-  update(@Param('id', ParseIntPipe) id: number, @Body() dto: Partial<CreateUserDto>) {
+  update(
+    @Param('id', ParseIntPipe) id: number,
+    @Body() dto: Partial<CreateUserDto>,
+  ) {
     return this.usersService.update(id, dto);
   }
 

@@ -10,12 +10,19 @@ export class AuditService {
     private auditRepo: Repository<AuditLog>,
   ) {}
 
-  async log(userId: number | null, message: string, severity: 'info' | 'warning' | 'critical' = 'info') {
+  async log(
+    userId: number | null,
+    message: string,
+    severity: 'info' | 'warning' | 'critical' = 'info',
+  ) {
     const entry = this.auditRepo.create({ userId, message, severity });
     return this.auditRepo.save(entry);
   }
 
   findAll() {
-    return this.auditRepo.find({ order: { createdAt: 'DESC' }, take: 100 });
+    return this.auditRepo.find({
+      order: { createdAt: 'DESC' },
+      take: 100,
+    });
   }
 }

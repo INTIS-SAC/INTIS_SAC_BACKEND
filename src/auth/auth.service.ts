@@ -71,11 +71,7 @@ export class AuthService {
         ? new Date(Date.now() + lockMinutes * 60_000)
         : null;
 
-      await this.usersService.updateSecurity(
-        user.id,
-        attempts,
-        lockedUntil,
-      );
+      await this.usersService.updateSecurity(user.id, attempts, lockedUntil);
 
       await this.auditService.log(
         user.id,

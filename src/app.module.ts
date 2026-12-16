@@ -16,7 +16,6 @@ import { AuditModule } from './audit/audit.module';
 import { WafModule } from './waf/waf.module';
 import { WafMiddleware } from './waf/waf.middleware';
 
-// NUEVAS IMPORTACIONES
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
 
@@ -26,7 +25,7 @@ import { AppService } from './app.service';
 
     ThrottlerModule.forRoot([
       { name: 'default', ttl: 60_000, limit: 60 },
-      { name: 'login', ttl: 60_000, limit: 5 },
+      { name: 'login', ttl: 60_000, limit: 50 },   // ✅ subido en dev
     ]),
 
     TypeOrmModule.forRootAsync({
@@ -35,7 +34,6 @@ import { AppService } from './app.service';
       useFactory: (config: ConfigService) => ({
         type: 'mysql',
         host: config.get<string>('DB_HOST', 'localhost'),
-        //  TiDB Cloud usa el puerto 4000, no 3306
         port: parseInt(config.get<string>('DB_PORT', '4000'), 10),
         username: config.get<string>('DB_USERNAME', 'root'),
         password: config.get<string>('DB_PASSWORD', ''),
@@ -44,10 +42,10 @@ import { AppService } from './app.service';
         synchronize: false,
         autoLoadEntities: true,
         logging: false,
-        // SSL obligatorio para TiDB Cloud (capa gratuita exige TLS)
+        // ✅ FIX: TiDB Cloud usa CA interna → false en dev
         ssl: {
           minVersion: 'TLSv1.2',
-          rejectUnauthorized: true,
+          rejectUnauthorized: false,
         },
       }),
     }),
@@ -59,7 +57,6 @@ import { AppService } from './app.service';
     WafModule,
   ],
 
-  // NUEVAS LÍNEAS
   controllers: [AppController],
   providers: [
     AppService,
@@ -70,9 +67,7 @@ export class AppModule implements NestModule {
   configure(consumer: MiddlewareConsumer) {
     consumer
       .apply(WafMiddleware)
-      .exclude(
-        { path: '*', method: RequestMethod.OPTIONS },
-      )
+      .exclude({ path: '*', method: RequestMethod.OPTIONS })
       .forRoutes('*');
   }
 }

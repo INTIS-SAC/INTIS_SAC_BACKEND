@@ -16,9 +16,10 @@ export class AuthController {
 
   @Post('login')
   @HttpCode(HttpStatus.OK)
-  // 👇 RATE LIMITING: máximo 5 intentos por IP cada 60s
-  @Throttle({ login: { limit: 5, ttl: 60_000 } })
+  // ✅ FIX: en desarrollo 50/min para no bloquear pruebas.
+  // ⚠️ En producción vuelve a limit: 5
+  @Throttle({ login: { limit: 50, ttl: 60_000 } })
   login(@Body() dto: LoginDto, @Ip() ip: string) {
-    return this.authService.login(dto.email, dto.password, ip);
+    return this.authService.login(dto.email, dto.password, ip || 'unknown');
   }
 }

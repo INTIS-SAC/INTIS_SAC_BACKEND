@@ -18,6 +18,8 @@ export class User {
   @Column({ length: 120, unique: true })
   email: string;
 
+  // select: false → no se devuelve en queries normales;
+  // findByEmail lo fuerza con addSelect('user.password')
   @Column({ length: 255, select: false })
   password: string;
 
@@ -40,6 +42,7 @@ export class User {
   @Column({ type: 'date' })
   date: Date;
 
+  // tinyint(1) ↔ boolean en TypeORM
   @Column({ type: 'tinyint', default: 1 })
   active: boolean;
 
@@ -68,6 +71,14 @@ export class User {
   })
   updatedAt: Date;
 
+  /**
+   * Hash automático en INSERT/UPDATE.
+   * ✅ Solo hashea si:
+   *   1) hay password
+   *   2) NO empieza con "$2" (ya es un hash bcrypt)
+   * Así evitamos DOBLE HASH si el servicio ya hasheó,
+   * y también si el password viene en texto plano desde el panel.
+   */
   @BeforeInsert()
   @BeforeUpdate()
   async hashPassword() {

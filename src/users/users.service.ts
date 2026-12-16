@@ -5,7 +5,6 @@ import {
 } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
-import * as bcrypt from 'bcryptjs';
 import { User } from './entities/user.entity';
 import { CreateUserDto } from './dto/create-user.dto';
 
@@ -30,8 +29,9 @@ export class UsersService {
   }
 
   /**
-   * Busca por email incluyendo password + campos de seguridad
-   * (necesario para el login con bloqueo por intentos)
+   * Busca por email incluyendo password + campos de seguridad.
+   * NO filtramos `active` aquí: el AuthService valida `user.active`
+   * para distinguir "no existe" de "inactivo" en los logs.
    */
   findByEmail(email: string) {
     return this.userRepo
@@ -41,30 +41,36 @@ export class UsersService {
       .addSelect('user.lockedUntil')
       .addSelect('user.lastLoginAt')
       .where('user.email = :email', { email })
-      .andWhere('user.active = :active', { active: true })
       .getOne();
   }
 
+  /**
+   * ✅ FIX: ya NO hasheamos aquí.
+   * El hash lo hace @BeforeInsert() de la entidad User.
+   * Así evitamos DOBLE HASH si el password ya viene hasheado
+   * o si el servicio se invoca desde otro lugar.
+   */
   async create(dto: CreateUserDto) {
     const exists = await this.userRepo.findOne({
       where: { email: dto.email },
     });
     if (exists) throw new ConflictException('El correo ya está registrado');
 
-    const user = this.userRepo.create(dto);
+    const user = this.userRepo.create(dto); // password en texto plano → entidad lo hashea
     const saved = await this.userRepo.save(user);
     const { password, ...result } = saved;
     return result;
   }
 
+  /**
+   * ✅ FIX: si dto.password viene en texto plano, la entidad lo hashea
+   * en @BeforeUpdate. Si viene ya hasheado ($2...), la entidad lo respeta.
+   * Si NO viene password, no se toca.
+   */
   async update(id: number, dto: Partial<CreateUserDto>) {
     const user = await this.findOne(id);
     Object.assign(user, dto);
-
-    if (dto.password && dto.password.trim().length > 0) {
-      user.password = await bcrypt.hash(dto.password, 10);
-    }
-
+    // ⚠️ NO hasheamos aquí: lo hace @BeforeUpdate de la entidad
     const saved = await this.userRepo.save(user);
     const { password, ...result } = saved;
     return result;
@@ -80,7 +86,6 @@ export class UsersService {
   // SEGURIDAD EXTRA AL BCRYPT — bloqueo por intentos
   // ────────────────────────────────────────────────────
 
-  /** Actualiza contador de intentos y bloqueo temporal */
   async updateSecurity(
     id: number,
     failedAttempts: number,
@@ -89,7 +94,6 @@ export class UsersService {
     await this.userRepo.update(id, { failedAttempts, lockedUntil });
   }
 
-  /** Reset de contadores en login exitoso + registra lastLoginAt */
   async registerSuccessfulLogin(id: number): Promise<void> {
     await this.userRepo.update(id, {
       failedAttempts: 0,
